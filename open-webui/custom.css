@@ -1,0 +1,9 @@
+/* 加粗 */
+.markdown-prose strong,
+.markdown-prose b {
+    font-weight: 600 !important;
+}
+
+.markdown-prose :where(h1, h2, h3, h4, h5, h6):not(:where([class~="not-prose"], [class~="not-prose"] *)) {
+    font-weight: 700 !important;
+}
