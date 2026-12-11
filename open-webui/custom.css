@@ -7,3 +7,16 @@
 .markdown-prose :where(h1, h2, h3, h4, h5, h6):not(:where([class~="not-prose"], [class~="not-prose"] *)) {
     font-weight: 700 !important;
 }
+
+.markdown-prose :where(h1, h2, h3, h4, h5, h6, th):not(:where([class~=not-prose] ,[class~=not-prose] *)) {
+  margin-top: 2em !important;
+  margin-bottom: .8em !important;
+}
+
+.markdown-prose :where(p):not(:where([class~=not-prose], [class~=not-prose] *)) {
+  margin-bottom: .85em !important;
+}
+
+.markdown-prose :where(ul ul, ul ol, ol ul, ol ol):not(:where([class~="not-prose"], [class~="not-prose"] *)) {
+  margin-bottom: .8em !important;
+}
