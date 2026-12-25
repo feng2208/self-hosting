@@ -1,0 +1,22 @@
+services:
+  litellm:
+    image: ghcr.io/berriai/litellm:v1.113.4
+    ports:
+      - "8000:4000"
+    command: ["--config", "/app/config.yaml"]
+    volumes:
+      - ./config.yaml:/app/config.yaml:ro
+      - ./custom_callbacks.py:/app/custom_callbacks.py:ro
+    environment:
+      LITELLM_MIGRATION_DIR: /tmp/litellm-migrations
+      LITELLM_LOCAL_MODEL_COST_MAP: "True"
+      DISABLE_ADMIN_UI: "True"
+    read_only: true
+    cap_drop:
+      - ALL
+    security_opt:
+      - no-new-privileges:true
+    tmpfs:
+      - /tmp:rw,noexec,nosuid,nodev,size=64m,mode=1777
+      - /app/.cache:rw,noexec,nosuid,nodev,size=128m,mode=1777
+
