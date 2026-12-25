@@ -1,0 +1,45 @@
+model_list:
+######################### chatgpt
+######### chatgpt
+  - model_name: chatgpt
+    litellm_params:
+      model: openai/auto
+      api_key: 1949b11dfca19f06
+      api_base: http://192.168.102.201:3002/v1
+      reasoning_effort: max
+
+
+#################### gemini-3.5-flash-lite
+######### ais
+  - model_name: gemini-3.5-flash-lite
+    litellm_params:
+      model: openai/gemini-3.5-flash-lite-search
+      api_key: 8d159c7a36f1aac499b0
+      api_base: http://192.168.102.201:2048/v1
+      reasoning_effort: low
+      order: 1
+
+######### vertex
+  - model_name: gemini-3.5-flash-lite
+    litellm_params:
+      model: gemini/gemini-3.5-flash-lite
+      api_key: AQ.A...
+      api_base: https://aiplatform.googleapis.com/v1/publishers/google
+      reasoning_effort: low
+      order: 2
+
+
+
+
+router_settings:
+  routing_strategy: simple-shuffle # 同 order 下有多个 key 时的策略（每个 order 只有一个 key 时按 order 顺序走）
+  num_retries: 4                   # 单次请求失败后的同组重试次数（建议至少 >= 备用 key 数量）
+  allowed_fails: 1                 # 允许失败次数，达到后触发冷却（设为 1 可尽快切走）
+  cooldown_time: 5                 # 冷却时间（秒），期间请求直接跳过该 key；默认仅 5 秒
+
+litellm_settings:
+  callbacks:
+    - custom_callbacks.proxy_handler_instance
+
+general_settings:
+  master_key: 666ffced9e726b919d2c38eb75770a2e
