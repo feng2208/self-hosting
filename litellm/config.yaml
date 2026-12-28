@@ -40,6 +40,9 @@ router_settings:
 litellm_settings:
   callbacks:
     - custom_callbacks.proxy_handler_instance
+  model_group_settings:
+    forward_client_headers_to_llm_api:
+      - chatgpt
 
 general_settings:
   master_key: 666ffced9e726b919d2c38eb75770a2e
