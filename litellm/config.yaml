@@ -46,3 +46,4 @@ litellm_settings:
 
 general_settings:
   master_key: 666ffced9e726b919d2c38eb75770a2e
+  disable_env_credential_login: true
