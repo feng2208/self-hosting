@@ -1,6 +1,6 @@
 services:
   litellm:
-    image: ghcr.io/berriai/litellm:v1.113.4
+    image: ghcr.io/berriai/litellm:v1.116.0
     ports:
       - "8000:4000"
     command: ["--config", "/app/config.yaml"]
@@ -9,8 +9,8 @@ services:
       - ./custom_callbacks.py:/app/custom_callbacks.py:ro
     environment:
       LITELLM_MIGRATION_DIR: /tmp/litellm-migrations
-      LITELLM_LOCAL_MODEL_COST_MAP: "True"
-      DISABLE_ADMIN_UI: "True"
+      DATABASE_URL: postgresql://llmproxy:<DB_PASS>@litellm-db:5432/litellm
+      STORE_MODEL_IN_DB: "True"
     read_only: true
     cap_drop:
       - ALL
@@ -19,4 +19,20 @@ services:
     tmpfs:
       - /tmp:rw,noexec,nosuid,nodev,size=64m,mode=1777
       - /app/.cache:rw,noexec,nosuid,nodev,size=128m,mode=1777
+    restart: unless-stopped
 
+
+  litellm-db:
+    image: ghcr.io/feng2208/postgres:16.16
+    environment:
+      POSTGRES_DB: litellm
+      POSTGRES_USER: llmproxy
+      POSTGRES_PASSWORD: <DB_PASS>
+    volumes:
+      - postgres_data:/var/lib/postgresql/data
+    restart: unless-stopped
+
+
+volumes:
+  postgres_data:
+    name: litellm_postgres_data
